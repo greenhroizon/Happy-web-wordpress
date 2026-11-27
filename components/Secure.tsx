@@ -57,6 +57,31 @@ const services = [
   services.map(() => "")
 );
 
+// ---------- NEW: Training Sessions ----------
+const trainingSessions = [
+  {
+    name: "Tarot Course",
+    schedule: "2 classes/week • 3 Months",
+    price: "₹ 45,000",
+    img: "/Happy Ho_Payments_Tarot Guidance.svg",
+    guides: ["Jwalant S."],
+    inclusions: [
+      "Detail meaning of all 78 cards (All Major & Minor Arcana's)",
+      "Ryder Waite Tarot Deck",
+      "Question Framing",
+      "Time Prediction",
+      "Lost and Found",
+      "Practice Session Demo",
+      "Peer Reading Practice sessions",
+    ],
+  },
+];
+
+const [selectedTrainingGuides, setSelectedTrainingGuides] = useState<string[]>(
+  trainingSessions.map(() => "")
+);
+// ---------- END NEW ----------
+
   return (
     <div className="pt-8 md:p-8 lg:p-8 mx-auto max-w-[1920px]">
       <div className="flex flex-col gap-8">
@@ -237,6 +262,94 @@ const services = [
         </motion.div>
 
       </div>
+
+      {/* ---------- NEW: Training Sessions ---------- */}
+      <div className="max-w-6xl mx-auto w-full px-4 mt-6">
+        <h3 className="text-xl lg:text-3xl text-[#2f2a25] mb-4">Training Sessions</h3>
+
+        {trainingSessions.map((t, i) => (
+          <div
+            key={t.name}
+            className="rounded-4xl p-5 lg:p-6"
+            style={{
+              border: "2px solid transparent",
+              background:
+                "linear-gradient(#f3ede5,#f3ede5) padding-box, linear-gradient(90deg,#e8c25a,#b8762a) border-box",
+            }}
+          >
+            <div className="flex flex-wrap items-center gap-3 lg:gap-6">
+              <img src={t.img} alt={t.name} className="w-12 h-12 object-contain" />
+              <span className="text-sm lg:text-xl font-bold text-[#736345]">{t.name}</span>
+              <span className="text-xs lg:text-sm text-[#736345]">{t.schedule}</span>
+
+              <div className="ml-auto flex items-center gap-4">
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <button className="flex items-center justify-between gap-2 border border-gray-200 rounded-full px-4 py-1.5 text-xs lg:text-sm outline-none bg-white cursor-pointer text-[#736345] hover:bg-gray-50 transition shadow-sm w-[180px]">
+                      <span className="truncate">{selectedTrainingGuides[i] || "Select your guide"}</span>
+                      <ChevronDown className="w-3.5 h-3.5 text-[#736345] opacity-70 flex-shrink-0" />
+                    </button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent
+                    align="end"
+                    className="rounded-2xl shadow-lg border border-gray-100 bg-white p-1 min-w-[160px]"
+                  >
+                    {t.guides.map((g) => (
+                      <DropdownMenuItem
+                        key={g}
+                        onSelect={() =>
+                          setSelectedTrainingGuides((prev) => {
+                            const u = [...prev];
+                            u[i] = g;
+                            return u;
+                          })
+                        }
+                        className="rounded-xl px-3 py-1 text-sm text-[#736345] cursor-pointer hover:bg-[#f5ede2] focus:bg-[#f5ede2]"
+                      >
+                        {g}
+                      </DropdownMenuItem>
+                    ))}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+                <span className="font-bold text-[#736345] text-sm lg:text-base whitespace-nowrap">{t.price}</span>
+              </div>
+            </div>
+
+            <div className="mt-4 text-xs lg:text-sm text-[#736345]">
+              <p className="italic font-bold mb-1">Inclusion</p>
+              <ol className="list-decimal list-inside space-y-0.5">
+                {t.inclusions.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ol>
+            </div>
+
+            <div className="flex justify-end mt-4">
+              <button
+                onClick={() => {
+                  if (!selectedTrainingGuides[i]) return;
+
+                  setActiveBooking({
+                    guide: selectedTrainingGuides[i],
+                    serviceName: t.name,
+                  });
+
+                  setTimeout(() => {
+                    bookingRef.current?.scrollIntoView({
+                      behavior: "smooth",
+                      block: "start",
+                    });
+                  }, 100);
+                }}
+                className="bg-[#3f5c4a] text-[#e9dac9] px-4 lg:px-6 py-1 rounded-full text-sm font-medium hover:bg-[#162d22] transition whitespace-nowrap"
+              >
+                Continue booking →
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+      {/* ---------- END NEW ---------- */}
 
      {activeBooking && (
         <div ref={bookingRef}>
